@@ -421,6 +421,7 @@ export default function App() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-20">
           {/* ── HERO ──────────────────────────────────────────────────────── */}
           <section className="text-center space-y-6">
+            <img src={`${import.meta.env.BASE_URL}brand/logo.svg`} width={88} height={88} alt="" className="mx-auto" />
             <Heading level="h1" gradient>
               @baolq/ui
             </Heading>

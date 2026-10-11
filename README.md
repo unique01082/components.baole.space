@@ -1,5 +1,7 @@
 # @baolq/ui — React Component Library
 
+![baolq/ui brand](docs/brand/logo.svg)
+
 > A rich, dark-gradient React component library for the baole.space ecosystem
 
 <div align="center">
