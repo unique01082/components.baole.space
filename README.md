@@ -111,7 +111,7 @@ Button, Input, Textarea, Select, Checkbox, RadioGroup, Switch, Slider, Form, Lab
 Dialog, AlertDialog, Drawer, Sheet, Popover, HoverCard, Tooltip, DropdownMenu, ContextMenu
 
 ### Feedback
-Alert, Toast (Sonner), Progress, Skeleton
+Alert, Toast (Sonner), Progress, Skeleton, Result, EmptyState, Illustrated states (NotFound, ServerError, Forbidden, Offline, Maintenance, NoResults, Success, Welcome)
 
 ### Navigation
 Tabs, Breadcrumb, NavigationMenu, Menubar, Pagination, Sidebar

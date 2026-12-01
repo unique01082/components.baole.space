@@ -1,18 +1,36 @@
 import * as React from "react";
 import { CheckCircle2, XCircle, AlertCircle, Info } from "lucide-react";
 import { cn } from "../utils";
+import { Illustration, type IllustrationProps } from "./illustration";
 
 export interface ResultProps {
   status?: "success" | "error" | "warning" | "info";
   title: string;
   subtitle?: string;
   icon?: React.ReactNode;
+  /** Illustration image URL, e.g. `notFoundIllustration` or your own asset. Replaces the status icon. */
+  illustration?: string;
+  illustrationAlt?: string;
+  illustrationSize?: IllustrationProps["size"];
   extra?: React.ReactNode;
   className?: string;
 }
 
 const Result = React.forwardRef<HTMLDivElement, ResultProps>(
-  ({ status = "info", title, subtitle, icon, extra, className }, ref) => {
+  (
+    {
+      status = "info",
+      title,
+      subtitle,
+      icon,
+      illustration,
+      illustrationAlt,
+      illustrationSize = "lg",
+      extra,
+      className,
+    },
+    ref,
+  ) => {
     const defaultIcons = {
       success: <CheckCircle2 className="h-16 w-16 text-green-500" />,
       error: <XCircle className="h-16 w-16 text-red-500" />,
@@ -28,7 +46,16 @@ const Result = React.forwardRef<HTMLDivElement, ResultProps>(
           className,
         )}
       >
-        <div className="mb-6">{icon || defaultIcons[status]}</div>
+        {illustration ? (
+          <Illustration
+            src={illustration}
+            alt={illustrationAlt}
+            size={illustrationSize}
+            className="mb-8"
+          />
+        ) : (
+          <div className="mb-6">{icon || defaultIcons[status]}</div>
+        )}
         <h3 className="text-2xl font-semibold text-[var(--color-text)] mb-2">
           {title}
         </h3>

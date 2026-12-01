@@ -28,13 +28,30 @@ import { EmptyState } from "@baolq/ui";
 
 | Prop          | Type              | Default      | Description                                    |
 | ------------- | ----------------- | ------------ | ---------------------------------------------- |
-| `icon`        | `React.ReactNode` | –            | Icon or illustration displayed above the title |
+| `icon`        | `React.ReactNode` | –            | Icon displayed above the title                 |
+| `illustration` | `string`         | –            | Illustration image URL; replaces `icon` (see [Illustrated states](./illustrated-states.md)) |
+| `illustrationAlt` | `string`      | `""`         | Alt text; decorative by default                |
+| `illustrationSize` | `"sm"` \| `"md"` \| `"lg"` | `"md"` | Illustration plate size (128 / 176 / 240 px) |
 | `title`       | `string`          | **required** | Main heading                                   |
 | `description` | `string`          | –            | Supporting explanation text                    |
 | `action`      | `React.ReactNode` | –            | Call-to-action button(s)                       |
 | `className`   | `string`          | –            | Additional CSS classes                         |
 
 ## Examples
+
+### With an Illustration
+
+```tsx
+import { EmptyState, noResultsIllustration } from "@baolq/ui";
+
+<EmptyState
+  illustration={noResultsIllustration}
+  title="No results for &ldquo;{query}&rdquo;"
+  description="Try a different keyword or check your spelling."
+/>;
+```
+
+For the ready-made version use `<NoResults />` — see [illustrated-states.md](./illustrated-states.md).
 
 ### Empty Table
 

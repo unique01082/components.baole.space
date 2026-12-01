@@ -32,6 +32,9 @@ import { Result } from "@baolq/ui";
 | `title`     | `string`                                            | **required** | Primary heading                     |
 | `subtitle`  | `string`                                            | –            | Supporting description              |
 | `icon`      | `React.ReactNode`                                   | –            | Override default status icon        |
+| `illustration` | `string`                                         | –            | Illustration image URL; replaces the status icon (see [Illustrated states](./illustrated-states.md)) |
+| `illustrationAlt` | `string`                                      | `""`         | Alt text; decorative by default     |
+| `illustrationSize` | `"sm"` \| `"md"` \| `"lg"`                   | `"lg"`       | Illustration plate size (128 / 176 / 240 px) |
 | `extra`     | `React.ReactNode`                                   | –            | Action buttons below title/subtitle |
 | `className` | `string`                                            | –            | Additional CSS classes              |
 
@@ -67,6 +70,16 @@ import { Result } from "@baolq/ui";
 ```
 
 ### 404 Page Not Found
+
+Prefer the illustrated preset:
+
+```tsx
+import { NotFound } from "@baolq/ui";
+
+<NotFound extra={<Button onClick={() => navigate("/")}>Go Home</Button>} />;
+```
+
+Or keep the status icon:
 
 ```tsx
 <Result

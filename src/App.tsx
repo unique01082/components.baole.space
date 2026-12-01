@@ -51,6 +51,16 @@ import {
   Toaster,
   EmptyState,
   Result,
+  Illustration,
+  NotFound,
+  ServerError,
+  Forbidden,
+  Offline,
+  Maintenance,
+  NoResults,
+  Success,
+  Welcome,
+  welcomeIllustration,
   // Overlay
   Dialog,
   DialogTrigger,
@@ -263,6 +273,8 @@ export default function App() {
   const [toggleItalic, setToggleItalic] = useState(true);
   const [toggleGroup, setToggleGroup] = useState("left");
   const [collapsibleOpen, setCollapsibleOpen] = useState(false);
+  // Illustrated states preview surface
+  const [stateSurface, setStateSurface] = useState("dark");
 
   // ─── Static data ────────────────────────────────────────────────────────
   const listItems: ListItem[] = [
@@ -1198,6 +1210,128 @@ export default function App() {
                   </CardContent>
                 </Card>
               </Grid>
+            </div>
+          </section>
+
+          {/* ── ILLUSTRATED STATES ─────────────────────────────────────────── */}
+          <section id="illustrated-states">
+            <SH>Illustrated States</SH>
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <Text variant="secondary" className="max-w-2xl">
+                  Result and EmptyState accept an <Code>illustration</Code>{" "}
+                  image. The art has a light background baked in, so it sits
+                  on a rounded plate that reads well on dark and light
+                  surfaces.
+                </Text>
+                <Segmented
+                  options={[
+                    { label: "Dark surface", value: "dark" },
+                    { label: "Light surface", value: "light" },
+                  ]}
+                  value={stateSurface}
+                  onChange={setStateSurface}
+                />
+              </div>
+              <div
+                data-surface={stateSurface}
+                className={cn(
+                  "rounded-2xl border p-6 transition-colors",
+                  stateSurface === "light"
+                    ? "border-black/5 bg-white"
+                    : "border-white/10 bg-white/[0.03]",
+                )}
+                style={
+                  stateSurface === "light"
+                    ? ({
+                        "--color-text": "#16142e",
+                        "--color-text-secondary": "rgba(22, 20, 46, 0.72)",
+                        "--color-text-muted": "rgba(22, 20, 46, 0.56)",
+                      } as React.CSSProperties)
+                    : undefined
+                }
+              >
+                <div
+                  className={cn(
+                    "flex flex-wrap items-end justify-center gap-8 pb-8 mb-2 border-b",
+                    stateSurface === "light"
+                      ? "border-black/5"
+                      : "border-white/10",
+                  )}
+                >
+                  {(["sm", "md", "lg"] as const).map((size) => (
+                    <div key={size} className="flex flex-col items-center gap-2">
+                      <Illustration src={welcomeIllustration} size={size} />
+                      <span className="text-xs text-[var(--color-text-muted)]">
+                        size=&quot;{size}&quot;
+                      </span>
+                    </div>
+                  ))}
+                  <div className="flex flex-col items-center gap-2">
+                    <Illustration
+                      src={welcomeIllustration}
+                      size="md"
+                      plate={false}
+                    />
+                    <span className="text-xs text-[var(--color-text-muted)]">
+                      plate={"{false}"}
+                    </span>
+                  </div>
+                </div>
+                <Grid cols={1} gap="md" className="sm:grid-cols-2 xl:grid-cols-4">
+                  <NotFound
+                    className="justify-start px-2 py-6"
+                    illustrationSize="md"
+                    extra={
+                      <Button variant="gradient" size="sm">
+                        Go home
+                      </Button>
+                    }
+                  />
+                  <ServerError
+                    className="justify-start px-2 py-6"
+                    illustrationSize="md"
+                    extra={
+                      <Button variant="gradient" size="sm">
+                        Try again
+                      </Button>
+                    }
+                  />
+                  <Forbidden
+                    className="justify-start px-2 py-6"
+                    illustrationSize="md"
+                  />
+                  <Offline
+                    className="justify-start px-2 py-6"
+                    illustrationSize="md"
+                  />
+                  <Maintenance
+                    className="justify-start px-2 py-6"
+                    illustrationSize="md"
+                  />
+                  <NoResults
+                    className="justify-start px-2 py-6"
+                    action={
+                      <Button variant="gradient" size="sm">
+                        Clear filters
+                      </Button>
+                    }
+                  />
+                  <Success
+                    className="justify-start px-2 py-6"
+                    illustrationSize="md"
+                  />
+                  <Welcome
+                    className="justify-start px-2 py-6"
+                    illustrationSize="md"
+                    extra={
+                      <Button variant="gradient" size="sm">
+                        Get started
+                      </Button>
+                    }
+                  />
+                </Grid>
+              </div>
             </div>
           </section>
 

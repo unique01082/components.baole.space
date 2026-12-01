@@ -64,8 +64,9 @@ Complete reference table for all 91+ components in the @baolq/ui design system.
 | **Spinner**      | Animated loading indicator     | `components/spinner.md`      | `size`, `variant`                           |
 | **Message**      | Global transient toast message | `components/message.md`      | `MessageManager.success/error/warning/info` |
 | **Notification** | Rich persistent notification   | `components/notification.md` | `title`, `description`, `type`, `duration`  |
-| **Result**       | Terminal process state         | `components/result.md`       | `status`, `title`, `subtitle`, `extra`      |
-| **EmptyState**   | Empty content placeholder      | `components/empty-state.md`  | `icon`, `title`, `description`, `action`    |
+| **Result**       | Terminal process state         | `components/result.md`       | `status`, `title`, `subtitle`, `extra`, `illustration` |
+| **EmptyState**   | Empty content placeholder      | `components/empty-state.md`  | `icon`, `title`, `description`, `action`, `illustration` |
+| **Illustrated states** | Illustrated 404/500/403/offline/… presets | `components/illustrated-states.md` | `NotFound`, `NoResults`, …; `Illustration` `size`, `plate` |
 | **Tour**         | Guided walkthrough             | `components/tour.md`         | `steps`, `open`, `current`, `onFinish`      |
 | **Watermark**    | Content watermark overlay      | `components/watermark.md`    | `content`, `rotate`, `font`, `image`        |
 
