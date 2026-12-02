@@ -46,7 +46,7 @@ import { EmptyState, noResultsIllustration } from "@baolq/ui";
 
 <EmptyState
   illustration={noResultsIllustration}
-  title="No results for &ldquo;{query}&rdquo;"
+  title={`No results for “${query}”`}
   description="Try a different keyword or check your spelling."
 />;
 ```
@@ -73,7 +73,7 @@ import { Search } from "lucide-react";
 
 <EmptyState
   icon={<Search size={48} className="text-white/30" />}
-  title="No results for &ldquo;{query}&rdquo;"
+  title={`No results for “${query}”`}
   description="Try a different keyword or check your spelling."
 />;
 ```

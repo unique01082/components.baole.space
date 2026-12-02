@@ -122,6 +122,8 @@ In the library build each image is inlined as a data URI next to the preset that
 
 Do not collect the images into a shared lookup object inside the library — that would pull every image into every consumer.
 
+Because the bundled images are `data:` URIs, apps with a Content Security Policy must allow them: `img-src 'self' data:`.
+
 ## Accessibility
 
 - The illustration is decorative by default (`alt=""`, wrapper `aria-hidden`); the title carries the meaning
