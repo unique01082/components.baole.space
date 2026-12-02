@@ -39,6 +39,8 @@ export * from "./float-button";
 export * from "./form";
 export * from "./grid";
 export * from "./hover-card";
+export * from "./illustrated-states";
+export * from "./illustration";
 export * from "./image";
 export * from "./input";
 export * from "./input-number";

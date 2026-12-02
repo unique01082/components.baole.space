@@ -117,4 +117,13 @@ describe('Result', () => {
     rerender(<Result status="info" title="Info" />);
     expect(screen.getByText('Info')).toBeInTheDocument();
   });
+
+  it('renders an illustration instead of the status icon', () => {
+    const { container } = render(
+      <Result status="error" title="Not found" illustration="/404.webp" illustrationAlt="Lost ribbon" />,
+    );
+
+    expect(screen.getByRole('img', { name: 'Lost ribbon' })).toHaveAttribute('src', '/404.webp');
+    expect(container.querySelector('svg')).not.toBeInTheDocument();
+  });
 });

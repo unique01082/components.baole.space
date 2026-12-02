@@ -73,4 +73,17 @@ describe('EmptyState', () => {
     expect(screen.getByText('No Data')).toBeInTheDocument();
     expect(screen.queryByRole('paragraph')).not.toBeInTheDocument();
   });
+
+  it('renders an illustration instead of the icon', () => {
+    const { container } = render(
+      <EmptyState
+        title="No results"
+        illustration="/no-results.webp"
+        icon={<Inbox data-testid="icon" />}
+      />,
+    );
+
+    expect(container.querySelector('img')).toHaveAttribute('src', '/no-results.webp');
+    expect(screen.queryByTestId('icon')).not.toBeInTheDocument();
+  });
 });
